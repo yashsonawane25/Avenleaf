@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { MotionProvider } from '@/components/providers/MotionProvider';
-import { QueryProvider } from '@/components/providers/QueryProvider';
 import './globals.css';
 
 const interTight = Inter_Tight({
@@ -66,9 +64,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${interTight.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
       <body className="bg-paper text-ink antialiased selection:bg-sage selection:text-forest">
-        <QueryProvider>
-          <MotionProvider>{children}</MotionProvider>
-        </QueryProvider>
+        {children}
       </body>
     </html>
   );

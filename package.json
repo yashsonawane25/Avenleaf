@@ -30,13 +30,11 @@
   "dependencies": {
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.119.2",
-    "@tanstack/react-query": "5.108.4",
     "class-variance-authority": "0.7.1",
     "clsx": "2.1.1",
     "isomorphic-dompurify": "4.9.0",
     "lucide-react": "1.82.0",
     "marked": "18.3.0",
-    "motion": "14.14.0",
     "next": "16.4.6",
     "pdf-lib": "1.17.1",
     "pdfjs-dist": "6.5.438",

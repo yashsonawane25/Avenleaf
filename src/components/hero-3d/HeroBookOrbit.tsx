@@ -20,6 +20,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type CSSProperties,
   type PointerEvent as ReactPointerEvent,
   type SyntheticEvent,
 } from 'react';
@@ -86,7 +87,7 @@ interface PhysicsRuntime {
   rafId: number | null;
 }
 
-const DESKTOP_STAGE_MIN_HEIGHT = 680;
+const DESKTOP_STAGE_MIN_HEIGHT = 620;
 
 function subscribeMediaQuery(query: string, callback: () => void): () => void {
   if (typeof window === 'undefined') return () => undefined;
@@ -194,15 +195,18 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
   const stageRef = useRef<HTMLDivElement | null>(null);
   const searchContainerRef = useRef<HTMLDivElement | null>(null);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
-  const bookButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const bookButtonRefs = useRef<(HTMLElement | null)[]>([]);
   const runLoopRef = useRef<(() => void) | null>(null);
 
-  const isCalmShelf = isBelowTablet || prefersReducedMotion;
+  const isDesktopInteractive = !isBelowTablet && !prefersReducedMotion;
   const bookCount = stageBooks.length;
 
   const initialSeedPositions = useMemo(
-    () => computeOrbitPositions(bookCount, 1280, DESKTOP_STAGE_MIN_HEIGHT, 0, 0),
-    [bookCount],
+    () =>
+      isDesktopInteractive
+        ? computeOrbitPositions(bookCount, 1280, DESKTOP_STAGE_MIN_HEIGHT, 0, 0)
+        : [],
+    [bookCount, isDesktopInteractive],
   );
   const defaultDims = useMemo(() => getBookDimensions(1280), []);
 
@@ -231,6 +235,7 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
 
   // Keep per-book physics arrays synchronized with stageBooks length without allocating during frames.
   useEffect(() => {
+    if (!isDesktopInteractive) return;
     const rt = physicsRef.current;
     const len = stageBooks.length;
     const seeded = computeOrbitPositions(len, rt.stageWidth, rt.stageHeight, rt.phase, shuffleSeed);
@@ -258,37 +263,24 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
     rt.throwOffsetY = new Float64Array(len);
     rt.throwVelX = new Float64Array(len);
     rt.throwVelY = new Float64Array(len);
-  }, [stageBooks, shuffleSeed]);
+  }, [isDesktopInteractive, stageBooks, shuffleSeed]);
 
   // Cycle the miniature cover swatch smoothly while active on desktop.
   useEffect(() => {
-    if (isCalmShelf || stageBooks.length <= 1 || isTabHidden) return;
+    if (!isDesktopInteractive || stageBooks.length <= 1 || isTabHidden) return;
     const timer = window.setInterval(() => {
       setMiniCoverIndex((prev) => (prev + 1) % stageBooks.length);
     }, 2800);
     return () => window.clearInterval(timer);
-  }, [isCalmShelf, stageBooks.length, isTabHidden]);
+  }, [isDesktopInteractive, stageBooks.length, isTabHidden]);
 
-  // Trigger spring cover-open shortly after entering Focus View.
-  useEffect(() => {
-    if (!focusedBook) return;
-    if (prefersReducedMotion) return;
-    const timer = window.setTimeout(() => {
-      setFocusCoverOpen(true);
-    }, 150);
-    return () => window.clearTimeout(timer);
-  }, [focusedBook, prefersReducedMotion]);
-
-  const openBookFocus = useCallback(
-    (book: BookSummary) => {
-      setSearchOpen(false);
-      setHoveredBook(null);
-      setCartNotice(null);
-      setFocusCoverOpen(prefersReducedMotion);
-      setFocusedBook(book);
-    },
-    [prefersReducedMotion],
-  );
+  const openBookFocus = useCallback((book: BookSummary) => {
+    setSearchOpen(false);
+    setHoveredBook(null);
+    setCartNotice(null);
+    setFocusCoverOpen(false);
+    setFocusedBook(book);
+  }, []);
 
   const closeBookFocus = useCallback(() => {
     setFocusedBook(null);
@@ -371,7 +363,7 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
   // Measure stage dimensions cleanly via ResizeObserver.
   useEffect(() => {
     const el = stageRef.current;
-    if (!el || isCalmShelf) return;
+    if (!el || !isDesktopInteractive) return;
 
     const updateSize = () => {
       const rect = el.getBoundingClientRect();
@@ -380,7 +372,7 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
       rt.stageWidth = rect.width;
       rt.stageHeight = Math.max(DESKTOP_STAGE_MIN_HEIGHT, rect.height);
       if (viewMode === 'grid') {
-        const grid = computeGridPositions(stageBooks.length, rect.width, 224, 108, rt.orbitPoints);
+        const grid = computeGridPositions(stageBooks.length, rect.width, 238, 104, rt.orbitPoints);
         setGridContainerHeight(Math.max(DESKTOP_STAGE_MIN_HEIGHT, grid.requiredHeight));
       }
       runLoopRef.current?.();
@@ -390,7 +382,7 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
     const observer = new ResizeObserver(updateSize);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [isCalmShelf, stageBooks.length, viewMode]);
+  }, [isDesktopInteractive, stageBooks.length, viewMode]);
 
   // Single centralized requestAnimationFrame loop driving all desktop books.
   useEffect(() => {
@@ -403,7 +395,8 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
       rt.lastFrameMs = 0;
     };
 
-    const shouldPauseHard = isCalmShelf || isTabHidden || focusedBook !== null || bookCount === 0;
+    const shouldPauseHard =
+      !isDesktopInteractive || isTabHidden || focusedBook !== null || bookCount === 0;
     if (shouldPauseHard) {
       cancelRaf();
       runLoopRef.current = null;
@@ -425,7 +418,9 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
 
       let layoutPoints: OrbitPoint[];
       if (viewMode === 'orbit') {
-        rt.phase = (rt.phase + (0.0055 + rt.phaseVelocity) * dt) % 1;
+        if (rt.hoveredIndex < 0 && rt.dragBookIndex < 0 && !rt.stageDrag.isDragging) {
+          rt.phase = (rt.phase + (0.0055 + rt.phaseVelocity) * dt) % 1;
+        }
         rt.phaseVelocity = stepThrowDecay(rt.phaseVelocity, 3.6, dt);
         layoutPoints = computeOrbitPositions(
           bookCount,
@@ -436,7 +431,7 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
           rt.orbitPoints,
         );
       } else {
-        const gridResult = computeGridPositions(bookCount, width, 224, 108, rt.orbitPoints);
+        const gridResult = computeGridPositions(bookCount, width, 238, 104, rt.orbitPoints);
         layoutPoints = gridResult.positions;
       }
 
@@ -474,19 +469,24 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
           }
         }
 
-        if (viewMode === 'orbit' && rt.pointerInside && rt.dragBookIndex !== i) {
+        if (
+          viewMode === 'orbit' &&
+          rt.pointerInside &&
+          rt.dragBookIndex !== i &&
+          rt.hoveredIndex !== i
+        ) {
           const depthFactor = clampNumber(1 + pt.z / 90, 0.65, 1.35);
-          targetX += -normPtrX * 22 * depthFactor;
-          targetY += -normPtrY * 14 * depthFactor;
+          targetX += -normPtrX * 18 * depthFactor;
+          targetY += -normPtrY * 12 * depthFactor;
           targetRy += normPtrX * 5.5;
           targetRx += -normPtrY * 4;
 
           const dxPtr = targetX - rt.pointerX;
           const dyPtr = targetY - rt.pointerY;
           const distPtr = Math.hypot(dxPtr, dyPtr);
-          const repelRadius = dims.width * 1.18;
+          const repelRadius = dims.width * 1.05;
           if (distPtr > 1 && distPtr < repelRadius) {
-            const strength = (1 - distPtr / repelRadius) * 20;
+            const strength = (1 - distPtr / repelRadius) * 16;
             targetX += (dxPtr / distPtr) * strength;
             targetY += (dyPtr / distPtr) * strength;
           }
@@ -569,7 +569,7 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
     activeCategory,
     bookCount,
     focusedBook,
-    isCalmShelf,
+    isDesktopInteractive,
     isTabHidden,
     shuffleSeed,
     stageBooks,
@@ -726,7 +726,7 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
   // Stage pointer interactions (drag empty stage to spin orbit; track cursor for parallax/repel).
   const handleStagePointerDown = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (isCalmShelf || viewMode !== 'orbit') return;
+      if (!isDesktopInteractive || viewMode !== 'orbit') return;
       if (
         event.target instanceof HTMLElement &&
         event.target.closest('button, a, input, [role="listbox"]')
@@ -744,12 +744,12 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
       );
       event.currentTarget.setPointerCapture(event.pointerId);
     },
-    [isCalmShelf, viewMode],
+    [isDesktopInteractive, viewMode],
   );
 
   const handleStagePointerMove = useCallback(
     (event: ReactPointerEvent<HTMLDivElement>) => {
-      if (isCalmShelf) return;
+      if (!isDesktopInteractive) return;
       const rect = stageRef.current?.getBoundingClientRect();
       if (!rect) return;
       const localX = event.clientX - rect.left;
@@ -772,7 +772,7 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
         rt.phase = (rt.phase + dx / Math.max(600, rect.width * 1.4) + 1) % 1;
       }
     },
-    [isCalmShelf, viewMode],
+    [isDesktopInteractive, viewMode],
   );
 
   const handleStagePointerUp = useCallback(
@@ -807,14 +807,14 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
 
   const handleStageWheel = useCallback(
     (event: React.WheelEvent<HTMLDivElement>) => {
-      if (isCalmShelf || viewMode !== 'orbit') return;
+      if (!isDesktopInteractive || viewMode !== 'orbit') return;
       // Preserve vertical page scrolling to below-the-fold sections; respond only to horizontal trackpad gesture.
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY) && Math.abs(event.deltaX) > 2) {
         const rt = physicsRef.current;
         rt.phaseVelocity = clampNumber(rt.phaseVelocity + event.deltaX * 0.00045, -0.75, 0.75);
       }
     },
-    [isCalmShelf, viewMode],
+    [isDesktopInteractive, viewMode],
   );
 
   const activeMiniBook = stageBooks[miniCoverIndex % Math.max(1, stageBooks.length)];
@@ -847,25 +847,23 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
         }}
         onWheel={handleStageWheel}
         style={
-          !isCalmShelf
-            ? {
-                minHeight:
-                  viewMode === 'grid'
-                    ? `${Math.max(DESKTOP_STAGE_MIN_HEIGHT, gridContainerHeight)}px`
-                    : 'max(680px, calc(100dvh - 4rem))',
-                perspective: '1900px',
-                perspectiveOrigin: '50% 48%',
-              }
-            : undefined
+          {
+            perspective: '1900px',
+            perspectiveOrigin: '50% 48%',
+            '--grid-h': `${Math.max(DESKTOP_STAGE_MIN_HEIGHT, gridContainerHeight)}px`,
+          } as CSSProperties
         }
         className={cn(
-          'relative mx-auto flex w-full max-w-[1440px] flex-col justify-between px-4 py-5 sm:px-6 lg:px-8',
-          isCalmShelf ? 'gap-7 py-8' : 'cursor-grab active:cursor-grabbing',
+          'relative mx-auto flex w-full max-w-[1440px] flex-col justify-between gap-7 px-4 py-8 sm:px-6 md:gap-0 md:py-5 lg:px-8',
+          !prefersReducedMotion &&
+            (viewMode === 'grid'
+              ? 'md:min-h-[var(--grid-h)]'
+              : 'md:min-h-[max(620px,calc(100dvh-4.25rem))] md:cursor-grab md:active:cursor-grabbing'),
         )}
       >
         {/* Top Frosted Warm-Paper Command Dock: Search + Category Filter Pills */}
-        <div className="relative z-30 mx-auto flex w-full max-w-5xl flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div ref={searchContainerRef} className="relative w-full lg:max-w-sm">
+        <div className="relative z-30 mx-auto flex w-full max-w-6xl flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+          <div ref={searchContainerRef} className="relative w-full lg:max-w-xs">
             <form
               onSubmit={handleSearchSubmit}
               role="search"
@@ -986,7 +984,7 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
           <div
             role="group"
             aria-label="Filter editions by discipline"
-            className="flex items-center gap-1.5 overflow-x-auto rounded-full border border-paper-border bg-paper/85 p-1 backdrop-blur-md"
+            className="flex items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden rounded-full border border-paper-border bg-paper/85 p-1 backdrop-blur-md"
           >
             <button
               type="button"
@@ -1029,19 +1027,17 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
         <div
           className={cn(
             'pointer-events-none relative z-20 mx-auto flex max-w-xl flex-col items-center text-center',
-            !isCalmShelf &&
-              'transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
-            !isCalmShelf && viewMode === 'orbit' && 'my-auto py-8',
-            !isCalmShelf && viewMode === 'grid' && 'pt-4 pb-2',
+            !prefersReducedMotion &&
+              'md:transition-transform md:duration-500 md:ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none',
+            !prefersReducedMotion && viewMode === 'orbit' && 'md:my-auto md:py-8',
+            !prefersReducedMotion && viewMode === 'grid' && 'md:mt-3 md:mb-auto md:pb-2',
           )}
         >
           <p className="font-mono text-xs uppercase tracking-[0.24em] text-forest">AVENLEAF</p>
           <h1
             className={cn(
-              'mt-2 font-editorial font-medium tracking-[-0.04em] leading-[1.03] text-ink',
-              viewMode === 'grid' && !isCalmShelf
-                ? 'text-3xl sm:text-4xl'
-                : 'text-4xl sm:text-5xl lg:text-[3.5rem]',
+              'mt-2 font-editorial text-4xl font-medium leading-[1.03] tracking-[-0.04em] text-ink sm:text-5xl lg:text-[3.5rem]',
+              viewMode === 'grid' && !prefersReducedMotion && 'md:text-4xl lg:text-4xl',
             )}
           >
             Knowledge Without Limits.
@@ -1049,29 +1045,31 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
           <p
             className={cn(
               'mt-3 max-w-md text-sm leading-relaxed text-stone-readable sm:text-base',
-              viewMode === 'grid' && !isCalmShelf && 'hidden',
+              viewMode === 'grid' && !prefersReducedMotion && 'md:hidden',
             )}
           >
             Tactile digital monographs in systems engineering, PostgreSQL internals, application
             security, and spatial web craft.
           </p>
           <div className="pointer-events-auto mt-5 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size={viewMode === 'grid' && !isCalmShelf ? 'sm' : 'default'}>
+            <Button asChild>
               <Link href="/books">
                 Browse All Editions
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
-            {viewMode === 'orbit' || isCalmShelf ? (
-              <Button asChild variant="outline">
-                <Link href="/bundles">Learning Bundles</Link>
-              </Button>
-            ) : null}
+            <Button
+              asChild
+              variant="outline"
+              className={cn(viewMode === 'grid' && !prefersReducedMotion && 'md:hidden')}
+            >
+              <Link href="/bundles">Learning Bundles</Link>
+            </Button>
           </div>
         </div>
 
         {/* Desktop 3D Orbit / Morphing Grid Layer */}
-        {!isCalmShelf ? (
+        {isDesktopInteractive ? (
           <div
             aria-label="Interactive 3D edition showcase"
             className="pointer-events-none absolute inset-0 z-10 max-md:hidden"
@@ -1153,38 +1151,65 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
               );
             })}
           </div>
-        ) : (
-          /* Mobile <768px & prefers-reduced-motion calm 2-column / responsive editorial shelf */
-          <div className="relative z-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-            {calmShelfBooks.map((book) => (
+        ) : null}
+
+        {/* Mobile <768px & prefers-reduced-motion calm 2-column / responsive editorial shelf */}
+        <div
+          className={cn(
+            'relative z-10 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5',
+            !prefersReducedMotion && 'md:hidden',
+          )}
+        >
+          {calmShelfBooks.map((book) => {
+            const authorName = book.author?.name ?? 'AVENLEAF Press';
+            return (
               <div
                 key={book.id}
-                className="flex flex-col items-center rounded-2xl border border-paper-border bg-paper-elevated/80 p-3.5 text-center"
+                className="flex flex-col items-center rounded-2xl border border-paper-border bg-paper-elevated p-3.5 text-center"
               >
-                <div className="book-stage py-2">
-                  <Book3D
-                    book={book}
-                    width={118}
-                    height={157}
-                    depth={16}
-                    isFocused={focusedBook?.id === book.id}
-                    interactiveMode="static-card"
-                    onSelect={openBookFocus}
+                <button
+                  type="button"
+                  aria-label={`Inspect ${book.title} by ${authorName}`}
+                  aria-pressed={focusedBook?.id === book.id}
+                  onClick={() => openBookFocus(book)}
+                  className="group relative my-1.5 h-[157px] w-[118px] cursor-pointer overflow-hidden rounded-[3px_7px_7px_3px] border border-ink/15 shadow-md transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+                  style={{ backgroundColor: book.coverHex }}
+                >
+                  {book.coverImagePath ? (
+                    <img
+                      src={book.coverImagePath}
+                      alt=""
+                      width={118}
+                      height={157}
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <span className="flex h-full w-full flex-col justify-between p-2.5 text-left text-[#F7F4EC]">
+                      <span className="font-mono text-[8px] uppercase tracking-wider opacity-85">
+                        {book.category?.name ?? 'Edition'}
+                      </span>
+                      <span className="font-editorial text-xs font-semibold leading-snug">
+                        {book.title}
+                      </span>
+                    </span>
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-gradient-to-r from-black/25 to-transparent"
                   />
-                </div>
+                </button>
                 <p className="mt-2 line-clamp-2 font-editorial text-sm font-semibold leading-snug text-ink">
                   {book.title}
                 </p>
-                <p className="mt-0.5 truncate text-xs text-stone-readable">
-                  {book.author?.name ?? 'AVENLEAF Press'}
-                </p>
+                <p className="mt-0.5 truncate text-xs text-stone-readable">{authorName}</p>
                 <span className="mt-1.5 font-mono text-xs font-semibold text-forest">
                   {formatMoneyMinor(book.priceMinor, book.currency, { freeLabel: 'Free' })}
                 </span>
               </div>
-            ))}
-          </div>
-        )}
+            );
+          })}
+        </div>
 
         {/* Bottom Frosted Command Dock: Hover Readout + Shuffle Trigger + Orbit/Grid Toggle */}
         <div className="relative z-30 mx-auto flex w-full max-w-4xl flex-wrap items-center justify-between gap-3">
@@ -1198,8 +1223,8 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
           </div>
 
           <div className="mx-auto flex items-center gap-2 md:mx-0">
-            {!isCalmShelf ? (
-              <>
+            {!prefersReducedMotion ? (
+              <div className="hidden items-center gap-2 md:flex">
                 <button
                   type="button"
                   onClick={handleShuffle}
@@ -1251,12 +1276,17 @@ export function HeroBookOrbit({ orbitBooks, allBooks, categories }: HeroBookOrbi
                     <span>Grid</span>
                   </button>
                 </div>
-              </>
-            ) : (
-              <p className="font-mono text-xs text-stone-readable">
-                {calmShelfBooks.length} curated editions · Tap any cover to inspect
-              </p>
-            )}
+              </div>
+            ) : null}
+
+            <p
+              className={cn(
+                'font-mono text-xs text-stone-readable',
+                !prefersReducedMotion && 'md:hidden',
+              )}
+            >
+              {calmShelfBooks.length} curated editions · Tap any cover to inspect
+            </p>
           </div>
         </div>
       </div>

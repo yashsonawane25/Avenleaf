@@ -55,7 +55,7 @@ export default async function BundleDetailPage(props: { params: Promise<{ slug: 
                 {formatMoneyMinor(bundle.priceMinor, bundle.currency)}
               </span>
               {pricing.individualTotalMinor > bundle.priceMinor ? (
-                <span className="font-mono text-xs text-stone line-through">
+                <span className="font-mono text-xs text-stone-readable line-through">
                   {formatMoneyMinor(pricing.individualTotalMinor, bundle.currency)}
                 </span>
               ) : null}

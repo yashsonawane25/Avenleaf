@@ -308,17 +308,17 @@ export function computeOrbitPositions(
   const dims = getBookDimensions(width);
   const cx = width * 0.5;
   const cy = height * 0.505;
-  const maxRx = Math.max(120, width * 0.5 - dims.width * 0.68);
-  const maxRy = Math.max(110, height * 0.5 - dims.height * 0.68);
-  const rx = Math.min(width * 0.415, maxRx);
-  const ry = Math.min(height * 0.385, maxRy);
+  const maxRx = Math.max(120, width * 0.5 - dims.width * 0.85);
+  const maxRy = Math.max(110, height * 0.5 - dims.height * 0.72);
+  const rx = Math.min(width * 0.4, maxRx);
+  const ry = Math.min(height * 0.375, maxRy);
 
   ensureSuperellipseLut(rx, ry);
   const slots = ensureSlotPermutation(count, shuffleSeed);
   out.length = count;
 
-  const topClearanceWidth = width * 0.22;
-  const bottomClearanceWidth = width * 0.17;
+  const topClearanceWidth = width * 0.23;
+  const bottomClearanceWidth = width * 0.24;
 
   for (let i = 0; i < count; i += 1) {
     const slot = slots[i] ?? i;

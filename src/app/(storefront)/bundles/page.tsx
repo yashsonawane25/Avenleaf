@@ -73,7 +73,7 @@ export default async function BundlesPage() {
                     {formatMoneyMinor(bundle.priceMinor, bundle.currency)}
                   </span>
                   {pricing.individualTotalMinor > bundle.priceMinor ? (
-                    <span className="ml-2 font-mono text-xs text-stone line-through">
+                    <span className="ml-2 font-mono text-xs text-stone-readable line-through">
                       {formatMoneyMinor(pricing.individualTotalMinor, bundle.currency)}
                     </span>
                   ) : null}

@@ -14,11 +14,11 @@ export interface Book3DProps {
   isHighlighted?: boolean;
   interactiveMode?: 'orbit-stage' | 'static-card';
   onSelect?: (book: BookSummary) => void;
-  onPointerDown?: (event: ReactPointerEvent<HTMLButtonElement>) => void;
+  onPointerDown?: (event: ReactPointerEvent<HTMLElement>) => void;
   onPointerEnter?: () => void;
   onPointerLeave?: () => void;
-  onPointerMove?: (event: ReactPointerEvent<HTMLButtonElement>) => void;
-  buttonRef?: (el: HTMLButtonElement | null) => void;
+  onPointerMove?: (event: ReactPointerEvent<HTMLElement>) => void;
+  buttonRef?: (el: HTMLElement | null) => void;
   className?: string;
   style?: CSSProperties;
   tabIndex?: number;
@@ -34,7 +34,7 @@ interface PageEdgeSpec {
 
 const PAPER_EDGE_COLOR = '#F7F4EC';
 
-function updateGlintFromPointer(event: ReactPointerEvent<HTMLButtonElement>): void {
+function updateGlintFromPointer(event: ReactPointerEvent<HTMLElement>): void {
   const rect = event.currentTarget.getBoundingClientRect();
   if (rect.width <= 0 || rect.height <= 0) return;
   const xPct = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
@@ -104,23 +104,8 @@ export function Book3D({
   } as CSSProperties;
 
   return (
-    <button
+    <div
       ref={buttonRef}
-      type="button"
-      tabIndex={tabIndex}
-      aria-label={`Inspect ${book.title} by ${authorName}`}
-      aria-pressed={isFocused}
-      onClick={() => {
-        if (isStaticCard) {
-          onSelect?.(book);
-        }
-      }}
-      onKeyDown={(event) => {
-        if (!isStaticCard && (event.key === 'Enter' || event.key === ' ')) {
-          event.preventDefault();
-          onSelect?.(book);
-        }
-      }}
       onPointerDown={onPointerDown}
       onPointerEnter={onPointerEnter}
       onPointerLeave={onPointerLeave}
@@ -132,16 +117,40 @@ export function Book3D({
       }}
       style={combinedStyle}
       className={cn(
-        'group appearance-none border-0 bg-transparent p-0 text-left select-none cursor-pointer',
-        'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest rounded-[4px]',
+        'group relative select-none',
         isStaticCard &&
           'transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none',
         isDimmed && 'pointer-events-auto',
         className,
       )}
     >
+      <button
+        type="button"
+        tabIndex={tabIndex}
+        aria-label={`Inspect ${book.title} by ${authorName}`}
+        aria-pressed={isFocused}
+        onClick={() => {
+          if (isStaticCard) {
+            onSelect?.(book);
+          }
+        }}
+        onKeyDown={(event) => {
+          if (!isStaticCard && (event.key === 'Enter' || event.key === ' ')) {
+            event.preventDefault();
+            onSelect?.(book);
+          }
+        }}
+        style={{ transform: 'translateZ(36px)' }}
+        className="absolute inset-0 z-20 appearance-none rounded-[4px] border-0 bg-transparent p-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-forest"
+      >
+        <span className="sr-only">
+          Inspect {book.title} by {authorName}
+        </span>
+      </button>
+
       <span
-        className="book-3d-wrap relative block h-full w-full"
+        aria-hidden="true"
+        className="book-3d-wrap pointer-events-none relative block h-full w-full"
         style={{ transformStyle: 'preserve-3d' }}
       >
         {/* Warm diffused floor shadow */}
@@ -167,7 +176,7 @@ export function Book3D({
           }}
         >
           <span className="flex h-full w-full flex-col items-center justify-end p-3 text-center">
-            <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-[#F7F4EC]/55">
+            <span className="font-mono text-[8px] uppercase tracking-[0.22em] text-[#F7F4EC]/95">
               AVENLEAF PRESS
             </span>
           </span>
@@ -279,7 +288,7 @@ export function Book3D({
                 width={360}
                 height={480}
                 draggable={false}
-                loading="eager"
+                decoding="async"
                 className="h-full w-full select-none object-cover"
               />
             ) : (
@@ -324,18 +333,18 @@ export function Book3D({
               boxShadow: 'inset -10px 0 16px -10px rgba(20, 20, 20, 0.16)',
             }}
           >
-            <span className="flex h-full w-full flex-col items-center justify-between rounded border border-ink/10 p-2.5 text-center">
-              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-ink/55">
+            <span className="flex h-full w-full flex-col items-center justify-between rounded border border-ink/15 p-2.5 text-center">
+              <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-ink">
                 Ex Libris
               </span>
-              <span className="h-4 w-4 rounded-full border border-ink/20 bg-paper/45" />
-              <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-ink/50">
+              <span className="h-4 w-4 rounded-full border border-ink/25 bg-paper/75" />
+              <span className="font-mono text-[7px] uppercase tracking-[0.18em] text-ink">
                 AVENLEAF
               </span>
             </span>
           </span>
         </span>
       </span>
-    </button>
+    </div>
   );
 }

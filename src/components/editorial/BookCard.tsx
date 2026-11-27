@@ -86,7 +86,7 @@ export function BookCard({ book }: { book: BookSummary }) {
               {formatMoneyMinor(book.priceMinor, book.currency, { freeLabel: 'Free' })}
             </span>
             {book.compareAtMinor && book.compareAtMinor > book.priceMinor ? (
-              <span className="font-mono text-xs text-stone line-through">
+              <span className="font-mono text-xs text-stone-readable line-through">
                 {formatMoneyMinor(book.compareAtMinor, book.currency)}
               </span>
             ) : null}

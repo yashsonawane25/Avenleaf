@@ -9,7 +9,9 @@ export async function GET() {
 
   return NextResponse.json(
     {
+      ok: !error,
       status: error ? 'degraded' : 'ok',
+      salesEnabled: commerce.salesEnabled,
       service: 'avenleaf',
       database: error ? 'unreachable' : 'connected',
       commerce,

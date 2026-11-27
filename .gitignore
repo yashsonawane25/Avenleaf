@@ -23,7 +23,7 @@ test-results/
 blob-report/
 playwright/.cache/
 .lighthouseci/
-reports/jscpd/
+reports/
 
 # Supabase local temp & secrets
 supabase/.temp/

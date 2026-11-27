@@ -158,7 +158,7 @@ export default async function BookDetailPage(props: { params: Promise<{ slug: st
                   })}
                 </span>
                 {book.compareAtMinor && book.compareAtMinor > book.priceMinor ? (
-                  <span className="font-mono text-sm text-stone line-through">
+                  <span className="font-mono text-sm text-stone-readable line-through">
                     {formatMoneyMinor(book.compareAtMinor, book.currency)}
                   </span>
                 ) : null}

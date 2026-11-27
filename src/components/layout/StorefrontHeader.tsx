@@ -58,7 +58,7 @@ export function StorefrontHeader({
           >
             <Search className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Search</span>
-            <kbd className="hidden rounded border border-paper-border bg-paper px-1.5 py-0.5 font-mono text-[10px] text-stone lg:inline">
+            <kbd className="hidden rounded border border-paper-border bg-paper px-1.5 py-0.5 font-mono text-[10px] text-stone-readable lg:inline">
               /
             </kbd>
           </Link>

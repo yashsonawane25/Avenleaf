@@ -35,6 +35,7 @@
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
   }
 
   body {
@@ -91,7 +92,6 @@
 
 .book-3d-wrap {
   transform-style: preserve-3d;
-  will-change: transform;
 }
 
 .book-face {

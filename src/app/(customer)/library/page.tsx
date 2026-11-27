@@ -78,7 +78,9 @@ export default async function CustomerLibraryPage() {
                       </Link>
                     </h2>
                     <p className="text-xs text-stone-readable">{item.authorName}</p>
-                    <p className="font-mono text-[10px] text-stone">License {item.licenseCode}</p>
+                    <p className="font-mono text-[10px] text-stone-readable">
+                      License {item.licenseCode}
+                    </p>
                   </div>
                 </div>
 
