@@ -14,8 +14,10 @@
 ## 2. MCP Verification Summary
 
 - **Verified Live**: `context7`, `shadcn`, `playwright`, `chrome-devtools`
-- **Configured (Awaiting Session Reload & OAuth)**: `github` (`github-mcp-server.exe stdio` local handshake verified)
-- **Installed (Awaiting OAuth Sign-In)**: `supabase` (`antigravity-plugins-partners/plugin/supabase` v0.1.17)
+- **Configured (Awaiting Restart/Reload & OAuth)**:
+  - `supabase` (`https://mcp.supabase.com/mcp?project_ref=qvyjgockwrcaizjxzfar&...`) in `C:\Users\yashs\.gemini\config\mcp_config.json` (Antigravity 2.34 migrated global MCP config replacing `~/.gemini/antigravity/mcp_config.json`)
+  - `github` (`github-mcp-server.exe stdio` local handshake verified) in `C:\Users\yashs\.gemini\config\mcp_config.json`
+- **Already Installed Plugin (Awaiting OAuth Sign-In)**: `supabase_mcp` (`antigravity-plugins-partners/plugin/supabase` v0.1.17, bundling `supabase` v0.1.2 & `supabase-postgres-best-practices` v1.1.1 skills matching `supabase/agent-skills`)
 
 ## 3. Editor Extensions Summary
 
@@ -24,5 +26,5 @@
 
 ## 4. Remaining Manual Authorizations
 
-1. Sign in to the **Supabase** plugin via `<plugin-card>` in Antigravity chat and authorize/select the dedicated AVENLEAF dev project.
+1. Restart/refresh Antigravity and authenticate `supabase` (project-scoped `qvyjgockwrcaizjxzfar`) in **Customizations > Installed > MCP Servers** (or sign in via `<plugin-card>`).
 2. Authenticate **GitHub** (`gh auth login` / GitHub MCP OAuth on reload) and approve creating the private `AVENLEAF` repository and pushing initial setup commits.

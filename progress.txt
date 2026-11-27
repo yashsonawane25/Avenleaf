@@ -7,3 +7,8 @@
 - Configured pinned workspace devDependencies (TypeScript 6.0.3 strict mode, ESLint 10.15.0, Prettier 3.10.1, Knip 6.48.0, jscpd 5.4.3, Vitest 5.1.2, @playwright/test 1.65.1, Lighthouse 13.6.0, @lhci/cli 0.16.1) and initialized local Git + Supabase configs.
 - Created 22 specialized Antigravity agents, 6 shared skills (including code-efficiency-refactoring and continuous-verification), 4 workspace rules, CI workflow, VS Code recommendations/settings, and shared project docs.
 - Pending owner actions: Supabase plugin OAuth sign-in & dev project authorization; GitHub CLI/MCP auth & private repository approval.
+
+[2026-11-27] Supabase project-scoped MCP configured:
+- Added project-scoped Supabase MCP server (`project_ref=qvyjgockwrcaizjxzfar`) to active Antigravity global config `C:\Users\yashs\.gemini\config\mcp_config.json`.
+- Verified `supabase` (`v0.1.2`) and `supabase-postgres-best-practices` (`v1.1.1`) skills from `supabase/agent-skills` are already installed via the official `supabase` plugin.
+- Pending owner action: restart/refresh Antigravity and authenticate `supabase` (OAuth 2.0 PKCE + DCR) and `github`.
