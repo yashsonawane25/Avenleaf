@@ -17,9 +17,7 @@ export async function generateMetadata(props: {
   };
 }
 
-export default async function CollectionDetailPage(props: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function CollectionDetailPage(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
   const collections = await getPublishedCollections();
   const collection = collections.find((c) => c.slug === slug);

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState, type SyntheticEvent } from 'react';
-import { AuthEmailField, AuthFormShell } from '@/components/auth/AuthFormShell';
+import { AuthEmailField, AuthFormShell, AuthPasswordField } from '@/components/auth/AuthFormShell';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useAsyncAction } from '@/lib/hooks/useAsyncAction';
@@ -72,21 +72,15 @@ export default function RegisterPage() {
 
         <AuthEmailField id="reg-email" value={email} onChange={setEmail} />
 
-        <div className="space-y-1.5">
-          <label htmlFor="reg-password" className="text-xs font-medium text-ink">
-            Password (minimum 8 characters)
-          </label>
-          <Input
-            id="reg-password"
-            type="password"
-            required
-            minLength={8}
-            autoComplete="new-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="At least 8 characters"
-          />
-        </div>
+        <AuthPasswordField
+          id="reg-password"
+          label="Password (minimum 8 characters)"
+          autoComplete="new-password"
+          minLength={8}
+          placeholder="At least 8 characters"
+          value={password}
+          onChange={setPassword}
+        />
 
         <Button type="submit" disabled={pending} className="w-full">
           {pending ? 'Creating account...' : 'Create Account'}

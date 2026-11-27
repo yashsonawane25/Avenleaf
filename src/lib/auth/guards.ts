@@ -3,7 +3,7 @@ import type { AuthenticatorAssuranceLevels, User } from '@supabase/supabase-js';
 import { createClient } from '@/lib/supabase/server';
 import type { Database } from '@/types/database';
 
-export type AppRole = Database['public']['Enums']['app_role'];
+type AppRole = Database['public']['Enums']['app_role'];
 export type AppPermission = Database['public']['Enums']['app_permission'];
 
 export class AuthError extends Error {
@@ -53,7 +53,7 @@ export async function requireVerifiedCustomer(nextPath?: string): Promise<User> 
   return user;
 }
 
-export async function getUserRolesAndPermissions(userId: string): Promise<{
+async function getUserRolesAndPermissions(userId: string): Promise<{
   roles: AppRole[];
   permissions: AppPermission[];
 }> {
@@ -74,7 +74,7 @@ export async function getUserRolesAndPermissions(userId: string): Promise<{
   return { roles, permissions };
 }
 
-export async function getStaffSessionContext(): Promise<StaffSession | null> {
+async function getStaffSessionContext(): Promise<StaffSession | null> {
   const user = await getOptionalUser();
   if (!user?.email_confirmed_at) return null;
 

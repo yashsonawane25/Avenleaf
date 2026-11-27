@@ -1,18 +1,7 @@
 import type { Database } from '@/types/database';
 
-export type BookRow = Database['public']['Tables']['books']['Row'];
+type AuthorRow = Database['public']['Tables']['authors']['Row'];
 export type CategoryRow = Database['public']['Tables']['categories']['Row'];
-export type SubcategoryRow = Database['public']['Tables']['subcategories']['Row'];
-export type AuthorRow = Database['public']['Tables']['authors']['Row'];
-export type CollectionRow = Database['public']['Tables']['collections']['Row'];
-export type BundleRow = Database['public']['Tables']['bundles']['Row'];
-export type RoadmapRow = Database['public']['Tables']['roadmaps']['Row'];
-export type BlogCategoryRow = Database['public']['Tables']['blog_categories']['Row'];
-export type BlogPostRow = Database['public']['Tables']['blog_posts']['Row'];
-export type OrderRow = Database['public']['Tables']['orders']['Row'];
-export type OrderItemRow = Database['public']['Tables']['order_items']['Row'];
-export type CouponRow = Database['public']['Tables']['coupons']['Row'];
-export type EntitlementRow = Database['public']['Tables']['purchase_entitlements']['Row'];
 export type MerchantPolicyRow = Database['public']['Tables']['merchant_policies']['Row'];
 
 export interface TocChapter {

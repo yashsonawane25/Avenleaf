@@ -3,17 +3,17 @@
  * Designed for zero allocations inside the hot requestAnimationFrame loop.
  */
 
-export interface SpringState {
+interface SpringState {
   value: number;
   velocity: number;
 }
 
-export interface SpringConfig {
+interface SpringConfig {
   stiffness: number;
   damping: number;
 }
 
-export type BookChannel = 'x' | 'y' | 'z' | 'rx' | 'ry' | 'rz' | 's' | 'o' | 'open';
+type BookChannel = 'x' | 'y' | 'z' | 'rx' | 'ry' | 'rz' | 's' | 'o' | 'open';
 
 export type BookChannelMap = Record<BookChannel, SpringState>;
 export type BookTargetMap = Record<BookChannel, number>;
@@ -47,17 +47,7 @@ export interface DragTracker {
   distanceMoved: number;
 }
 
-export const BOOK_CHANNELS: readonly BookChannel[] = [
-  'x',
-  'y',
-  'z',
-  'rx',
-  'ry',
-  'rz',
-  's',
-  'o',
-  'open',
-];
+const BOOK_CHANNELS: readonly BookChannel[] = ['x', 'y', 'z', 'rx', 'ry', 'rz', 's', 'o', 'open'];
 
 export const BOOK_SPRING_CONFIGS: Record<BookChannel, SpringConfig> = {
   x: { stiffness: 120, damping: 17 },

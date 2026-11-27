@@ -2,7 +2,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { computeCartTotals, type CouponSpec, type TotalsSummary } from '@/lib/utils/pricing';
 import type { Database } from '@/types/database';
 
-export interface HydratedCartItem {
+interface HydratedCartItem {
   id: string;
   kind: 'book' | 'bundle';
   targetId: string;

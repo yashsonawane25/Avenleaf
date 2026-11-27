@@ -18,9 +18,7 @@ export async function generateMetadata(props: {
   };
 }
 
-export default async function CategoryDetailPage(props: {
-  params: Promise<{ slug: string }>;
-}) {
+export default async function CategoryDetailPage(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
   const categories = await getPublishedCategories();
   const category = categories.find((c) => c.slug === slug);

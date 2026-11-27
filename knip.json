@@ -3,5 +3,5 @@
   "project": ["src/**/*.{ts,tsx}", "tests/**/*.ts"],
   "ignore": ["src/types/database.ts"],
   "ignoreBinaries": ["gitleaks"],
-  "ignoreDependencies": ["@tailwindcss/typography", "tailwindcss", "@tailwindcss/postcss"]
+  "ignoreDependencies": ["@tailwindcss/typography", "tailwindcss"]
 }
