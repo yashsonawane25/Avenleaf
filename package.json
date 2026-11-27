@@ -1,0 +1,45 @@
+{
+  "name": "avenleaf",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AVENLEAF full-stack workspace (pre-implementation development environment)",
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "scripts": {
+    "dev": "node -e \"console.log('Pre-scaffold workspace: awaiting AVENLEAF master website requirements before installing app framework.')\"",
+    "build": "node -e \"console.log('Pre-scaffold workspace: replace with framework production build once website scaffold is initialized.')\"",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "check:duplicates": "jscpd .",
+    "check:unused": "knip",
+    "check:secrets": "gitleaks dir . --no-banner --redact && gitleaks git . --no-banner --redact",
+    "audit:deps": "npm audit --audit-level=high",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration --passWithNoTests",
+    "test:e2e": "playwright test",
+    "test:perf": "lhci autorun",
+    "test:perf:single": "lighthouse http://localhost:3000 --output=json --output-path=reports/lighthouse.json --chrome-flags=--headless",
+    "check:all": "npm run format:check && npm run lint && npm run typecheck && npm run check:unused && npm run check:duplicates && npm run check:secrets && npm run test:unit && npm run test:integration"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.15.0",
+    "eslint-config-prettier": "10.1.9",
+    "jscpd": "5.4.3",
+    "knip": "6.48.0",
+    "lighthouse": "13.6.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  }
+}

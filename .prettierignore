@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+reports/
+.lighthouseci/
+package-lock.json
+supabase/config.jsonc

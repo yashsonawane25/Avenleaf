@@ -1,0 +1,15 @@
+title = "AVENLEAF Secret Scanning Policy"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore build outputs and lockfile hashes"
+paths = [
+  '''^node_modules/''',
+  '''^\.next/''',
+  '''^dist/''',
+  '''^coverage/''',
+  '''^playwright-report/''',
+  '''^package-lock\.json$''',
+]

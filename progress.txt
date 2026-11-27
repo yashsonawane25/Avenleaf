@@ -1,0 +1,9 @@
+# AVENLEAF Progress Log (Append-Only — Never Delete Existing Entries)
+
+[2026-11-27] Environment setup initialized:
+- Inspected Windows 11, Node v24.15.0, npm 11.12.1, Git 2.53.0, Antigravity 2.34.0, VS Code 1.120.0, and existing MCP/plugin state.
+- Verified live MCP connections for context7, shadcn, playwright, and chrome-devtools.
+- Installed official gh (2.106.0), gitleaks (8.30.1), supabase CLI (3.4.0, SHA256 verified), and github-mcp-server (2.3.0, SHA256 verified); configured global github MCP entry and tested MCP stdio initialization.
+- Configured pinned workspace devDependencies (TypeScript 6.0.3 strict mode, ESLint 10.15.0, Prettier 3.10.1, Knip 6.48.0, jscpd 5.4.3, Vitest 5.1.2, @playwright/test 1.65.1, Lighthouse 13.6.0, @lhci/cli 0.16.1) and initialized local Git + Supabase configs.
+- Created 22 specialized Antigravity agents, 6 shared skills (including code-efficiency-refactoring and continuous-verification), 4 workspace rules, CI workflow, VS Code recommendations/settings, and shared project docs.
+- Pending owner actions: Supabase plugin OAuth sign-in & dev project authorization; GitHub CLI/MCP auth & private repository approval.

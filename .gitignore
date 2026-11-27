@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment & Secrets (NEVER commit secrets)
+.env
+.env.*
+!.env.example
+
+# Build & Framework Outputs
+dist/
+build/
+.next/
+out/
+coverage/
+.turbo/
+.cache/
+
+# Test & Quality Reports
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+.lighthouseci/
+reports/jscpd/
+
+# Supabase local temp & secrets
+supabase/.temp/
+supabase/.branches/
+
+# Antigravity temporary / local agent scratch
+.agents/tmp/
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+.eslintcache

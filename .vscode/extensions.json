@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "sonarsource.sonarlint-vscode",
+    "usernamehw.errorlens",
+    "ms-playwright.playwright",
+    "deque-systems.vscode-axe-linter"
+  ]
+}

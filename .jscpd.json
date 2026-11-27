@@ -1,0 +1,19 @@
+{
+  "threshold": 0,
+  "reporters": ["console"],
+  "minTokens": 50,
+  "minLines": 5,
+  "ignore": [
+    "**/node_modules/**",
+    "**/.git/**",
+    "**/.next/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/coverage/**",
+    "**/playwright-report/**",
+    "**/test-results/**",
+    "**/reports/**",
+    "**/package-lock.json",
+    "**/.agents/**"
+  ]
+}
