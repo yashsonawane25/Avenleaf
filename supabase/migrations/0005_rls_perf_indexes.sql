@@ -1,0 +1,40 @@
+-- 0005_rls_perf_indexes.sql
+-- Additive covering indexes for all foreign keys across catalogue, commerce, reader, and audit tables
+
+create index if not exists idx_audit_logs_actor_id on public.audit_logs (actor_id);
+create index if not exists idx_blog_posts_author_id on public.blog_posts (author_id);
+create index if not exists idx_blog_posts_category_id on public.blog_posts (category_id);
+create index if not exists idx_bookmarks_book_id on public.bookmarks (book_id);
+create index if not exists idx_books_author_id on public.books (author_id);
+create index if not exists idx_books_subcategory_id on public.books (subcategory_id);
+create index if not exists idx_bundle_items_book_id on public.bundle_items (book_id);
+create index if not exists idx_cart_items_book_id on public.cart_items (book_id);
+create index if not exists idx_cart_items_bundle_id on public.cart_items (bundle_id);
+create index if not exists idx_cart_items_cart_id on public.cart_items (cart_id);
+create index if not exists idx_certificates_book_id on public.certificates (book_id);
+create index if not exists idx_certificates_roadmap_id on public.certificates (roadmap_id);
+create index if not exists idx_certificates_user_id on public.certificates (user_id);
+create index if not exists idx_collection_items_book_id on public.collection_items (book_id);
+create index if not exists idx_coupon_redemptions_order_id on public.coupon_redemptions (order_id);
+create index if not exists idx_coupon_redemptions_user_id on public.coupon_redemptions (user_id);
+create index if not exists idx_customer_collection_items_book_id on public.customer_collection_items (book_id);
+create index if not exists idx_download_logs_book_id on public.download_logs (book_id);
+create index if not exists idx_download_logs_book_version_id on public.download_logs (book_version_id);
+create index if not exists idx_email_delivery_logs_template_key on public.email_delivery_logs (template_key);
+create index if not exists idx_merchant_policies_updated_by on public.merchant_policies (updated_by);
+create index if not exists idx_order_items_book_id on public.order_items (book_id);
+create index if not exists idx_order_items_bundle_id on public.order_items (bundle_id);
+create index if not exists idx_orders_coupon_id on public.orders (coupon_id);
+create index if not exists idx_payments_order_id on public.payments (order_id);
+create index if not exists idx_purchase_entitlements_book_id on public.purchase_entitlements (book_id);
+create index if not exists idx_purchase_entitlements_order_id on public.purchase_entitlements (order_id);
+create index if not exists idx_reading_notes_book_id on public.reading_notes (book_id);
+create index if not exists idx_reading_notes_user_id on public.reading_notes (user_id);
+create index if not exists idx_reading_progress_book_id on public.reading_progress (book_id);
+create index if not exists idx_refunds_order_id on public.refunds (order_id);
+create index if not exists idx_refunds_payment_id on public.refunds (payment_id);
+create index if not exists idx_refunds_processed_by on public.refunds (processed_by);
+create index if not exists idx_reviews_book_id on public.reviews (book_id);
+create index if not exists idx_roadmap_items_book_id on public.roadmap_items (book_id);
+create index if not exists idx_site_settings_updated_by on public.site_settings (updated_by);
+create index if not exists idx_wishlists_book_id on public.wishlists (book_id);

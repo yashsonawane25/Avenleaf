@@ -14,6 +14,9 @@
     "**/test-results/**",
     "**/reports/**",
     "**/package-lock.json",
-    "**/.agents/**"
+    "**/.agents/**",
+    "**/src/types/database.ts",
+    "**/supabase/migrations/**",
+    "**/public/pdf.worker.min.mjs"
   ]
 }

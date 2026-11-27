@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" aria-label="Spatial Interfaces &amp; CSS Physics">
+  <defs>
+    <linearGradient id="g-spatial-interfaces-css-physics" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5C3A21"/>
+      <stop offset="100%" stop-color="#0E0E0E" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="#5C3A21"/>
+  <rect width="360" height="480" fill="url(#g-spatial-interfaces-css-physics)" opacity="0.45"/>
+  <rect x="18" y="18" width="324" height="444" fill="none" stroke="#F0E4D7" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="32" y1="18" x2="32" y2="462" stroke="#F0E4D7" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="46" y="52" fill="#F0E4D7" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.4">FRONTEND &amp; 3D</text>
+  <text x="316" y="52" text-anchor="end" fill="#F0E4D7" fill-opacity="0.65" font-family="ui-monospace, monospace" font-size="10">NO. 03</text>
+  <ellipse cx="180" cy="265" rx="92" ry="42" transform="rotate(-18 180 265)" stroke="#F0E4D7" stroke-opacity="0.42" stroke-width="1.3" fill="none"/><ellipse cx="180" cy="265" rx="92" ry="42" transform="rotate(24 180 265)" stroke="#F0E4D7" stroke-opacity="0.22" stroke-width="1.2" fill="none"/><circle cx="180" cy="265" r="8" fill="#F0E4D7" fill-opacity="0.8"/>
+  <text x="46" y="392" fill="#F0E4D7" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">Spatial Interfaces</text>
+  <text x="46" y="420" fill="#F0E4D7" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">&amp; CSS Physics</text>
+  <text x="46" y="448" fill="#F0E4D7" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="12">Rohan Kulkarni · AVENLEAF EDITIONS</text>
+</svg>

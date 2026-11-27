@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" aria-label="Editorial Design Systems">
+  <defs>
+    <linearGradient id="g-design-systems-editorial-type" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A2C2A"/>
+      <stop offset="100%" stop-color="#0E0E0E" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="#4A2C2A"/>
+  <rect width="360" height="480" fill="url(#g-design-systems-editorial-type)" opacity="0.45"/>
+  <rect x="18" y="18" width="324" height="444" fill="none" stroke="#EFE2DF" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="32" y1="18" x2="32" y2="462" stroke="#EFE2DF" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="46" y="52" fill="#EFE2DF" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.4">EDITORIAL DESIGN</text>
+  <text x="316" y="52" text-anchor="end" fill="#EFE2DF" fill-opacity="0.65" font-family="ui-monospace, monospace" font-size="10">NO. 06</text>
+  <g stroke="#EFE2DF" stroke-opacity="0.34" stroke-width="1.2" fill="none"><rect x="96" y="195" width="74" height="140"/><rect x="186" y="195" width="78" height="64"/><rect x="186" y="271" width="78" height="64"/></g>
+  <text x="46" y="392" fill="#EFE2DF" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">Editorial Design</text>
+  <text x="46" y="420" fill="#EFE2DF" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">Systems</text>
+  <text x="46" y="448" fill="#EFE2DF" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="12">Elena Vasudev · AVENLEAF EDITIONS</text>
+</svg>

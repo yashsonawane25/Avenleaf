@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" aria-label="Observability &amp; SRE Playbook">
+  <defs>
+    <linearGradient id="g-observability-and-slo-craft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2C3639"/>
+      <stop offset="100%" stop-color="#0E0E0E" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="#2C3639"/>
+  <rect width="360" height="480" fill="url(#g-observability-and-slo-craft)" opacity="0.45"/>
+  <rect x="18" y="18" width="324" height="444" fill="none" stroke="#E1E7E8" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="32" y1="18" x2="32" y2="462" stroke="#E1E7E8" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="46" y="52" fill="#E1E7E8" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.4">CLOUD &amp; DEVOPS</text>
+  <text x="316" y="52" text-anchor="end" fill="#E1E7E8" fill-opacity="0.65" font-family="ui-monospace, monospace" font-size="10">NO. 07</text>
+  <path d="M88 275 Q125 220 162 275 T236 275 T272 250" stroke="#E1E7E8" stroke-opacity="0.5" stroke-width="1.6" fill="none"/><path d="M88 298 Q125 243 162 298 T236 298 T272 273" stroke="#E1E7E8" stroke-opacity="0.24" stroke-width="1.2" fill="none"/>
+  <text x="46" y="392" fill="#E1E7E8" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">Observability &amp;</text>
+  <text x="46" y="420" fill="#E1E7E8" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">SRE Playbook</text>
+  <text x="46" y="448" fill="#E1E7E8" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="12">Aarav Mehta · AVENLEAF EDITIONS</text>
+</svg>

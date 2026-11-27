@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" aria-label="Applied Application Security">
+  <defs>
+    <linearGradient id="g-applied-appsec-modern-web" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3A2E39"/>
+      <stop offset="100%" stop-color="#0E0E0E" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="#3A2E39"/>
+  <rect width="360" height="480" fill="url(#g-applied-appsec-modern-web)" opacity="0.45"/>
+  <rect x="18" y="18" width="324" height="444" fill="none" stroke="#EAE2E9" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="32" y1="18" x2="32" y2="462" stroke="#EAE2E9" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="46" y="52" fill="#EAE2E9" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.4">SECURITY</text>
+  <text x="316" y="52" text-anchor="end" fill="#EAE2E9" fill-opacity="0.65" font-family="ui-monospace, monospace" font-size="10">NO. 04</text>
+  <path d="M180 185 L245 212 V270 C245 314 214 342 180 356 C146 342 115 314 115 270 V212 Z" stroke="#EAE2E9" stroke-opacity="0.38" stroke-width="1.4" fill="none"/><circle cx="180" cy="268" r="22" stroke="#EAE2E9" stroke-opacity="0.55" stroke-width="1.4" fill="none"/>
+  <text x="46" y="392" fill="#EAE2E9" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">Applied Application</text>
+  <text x="46" y="420" fill="#EAE2E9" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">Security</text>
+  <text x="46" y="448" fill="#EAE2E9" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="12">Nandini Rao · AVENLEAF EDITIONS</text>
+</svg>

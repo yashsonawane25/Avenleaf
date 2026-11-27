@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" aria-label="PostgreSQL Internals in Production">
+  <defs>
+    <linearGradient id="g-postgres-internals-production" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1D3557"/>
+      <stop offset="100%" stop-color="#0E0E0E" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="#1D3557"/>
+  <rect width="360" height="480" fill="url(#g-postgres-internals-production)" opacity="0.45"/>
+  <rect x="18" y="18" width="324" height="444" fill="none" stroke="#E3ECF5" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="32" y1="18" x2="32" y2="462" stroke="#E3ECF5" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="46" y="52" fill="#E3ECF5" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.4">DATA &amp; POSTGRES</text>
+  <text x="316" y="52" text-anchor="end" fill="#E3ECF5" fill-opacity="0.65" font-family="ui-monospace, monospace" font-size="10">NO. 02</text>
+  <g stroke="#E3ECF5" stroke-opacity="0.24" stroke-width="1" fill="none"><rect x="98" y="195" width="164" height="140" rx="4"/><line x1="98" y1="241" x2="262" y2="241"/><line x1="98" y1="288" x2="262" y2="288"/><line x1="152" y1="195" x2="152" y2="335"/><line x1="207" y1="195" x2="207" y2="335"/></g>
+  <text x="46" y="392" fill="#E3ECF5" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">PostgreSQL Internals</text>
+  <text x="46" y="420" fill="#E3ECF5" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">in Production</text>
+  <text x="46" y="448" fill="#E3ECF5" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="12">Meera Krishnan · AVENLEAF EDITIONS</text>
+</svg>

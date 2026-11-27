@@ -10,3 +10,4 @@ reports/
 .lighthouseci/
 package-lock.json
 supabase/config.jsonc
+public/pdf.worker.min.mjs

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" width="360" height="480" role="img" aria-label="Distributed Consensus Primer">
+  <defs>
+    <linearGradient id="g-distributed-consensus-primer" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22223B"/>
+      <stop offset="100%" stop-color="#0E0E0E" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="#22223B"/>
+  <rect width="360" height="480" fill="url(#g-distributed-consensus-primer)" opacity="0.45"/>
+  <rect x="18" y="18" width="324" height="444" fill="none" stroke="#E3E3EE" stroke-opacity="0.2" stroke-width="1"/>
+  <line x1="32" y1="18" x2="32" y2="462" stroke="#E3E3EE" stroke-opacity="0.12" stroke-width="1"/>
+  <text x="46" y="52" fill="#E3E3EE" fill-opacity="0.78" font-family="ui-monospace, monospace" font-size="10" letter-spacing="2.4">OPEN PRIMER</text>
+  <text x="316" y="52" text-anchor="end" fill="#E3E3EE" fill-opacity="0.65" font-family="ui-monospace, monospace" font-size="10">NO. 11</text>
+  <g stroke="#E3E3EE" stroke-opacity="0.3" stroke-width="1.2"><line x1="115" y1="230" x2="180" y2="265"/><line x1="245" y1="230" x2="180" y2="265"/><line x1="130" y1="320" x2="180" y2="265"/><line x1="230" y1="320" x2="180" y2="265"/></g><g fill="#E3E3EE"><circle cx="115" cy="230" r="5" fill-opacity="0.5"/><circle cx="245" cy="230" r="5" fill-opacity="0.5"/><circle cx="180" cy="265" r="9" fill-opacity="0.8"/><circle cx="130" cy="320" r="5" fill-opacity="0.5"/><circle cx="230" cy="320" r="5" fill-opacity="0.5"/></g>
+  <text x="46" y="392" fill="#E3E3EE" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">Distributed Consensus</text>
+  <text x="46" y="420" fill="#E3E3EE" font-family="system-ui, -apple-system, sans-serif" font-weight="600" font-size="22" letter-spacing="-0.4">Primer</text>
+  <text x="46" y="448" fill="#E3E3EE" fill-opacity="0.74" font-family="system-ui, -apple-system, sans-serif" font-size="12">Aarav Mehta · AVENLEAF EDITIONS</text>
+</svg>
