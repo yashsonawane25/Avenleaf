@@ -9,7 +9,7 @@
 
 ## 2. Supabase Database & Auth Hardening
 
-- Dedicated **development** Supabase project only during development; require explicit owner approval for destructive schema/data changes or remote production operations.
+- Dedicated **development** Supabase project only (`avenleaf.store`, `project_id: qvyjgockwrcaizjxzfar`, region `ap-southeast-1`); never target unrelated or production Supabase projects, and require explicit owner approval for destructive schema/data changes.
 - Enable **Row Level Security (RLS)** on every table in `public` and any API-exposed schema.
 - Authorization rules:
   - Never rely on `user_metadata` for authorization (use `app_metadata` or server-verified role tables).

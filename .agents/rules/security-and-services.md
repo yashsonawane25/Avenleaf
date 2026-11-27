@@ -5,7 +5,7 @@ description: Security boundaries, secret protection, Supabase RLS, and postponed
 
 # Security & External Services Rules
 
-1. **Active Services Now**: Only dedicated development **Supabase** (Postgres, Auth, Private Storage, Migrations, RLS) and **GitHub** (private repo, branch protection, CI) are authorized for setup.
+1. **Active Services Now**: Only dedicated development **Supabase** (`avenleaf.store`, `project_id: qvyjgockwrcaizjxzfar`) and **GitHub** (private repo, branch protection, CI) are authorized for setup. Never target other Supabase projects.
 2. **Postponed Services (DO NOT CONNECT)**: Do NOT connect live accounts or real credentials for **Razorpay**, **Gmail API**, **Vercel**, **Cloudflare**, **Sentry**, or any other external service.
 3. **Safe Test Adapters**: During future website builds, define clean TypeScript interfaces and clearly labeled test/sandbox adapters for payment and email flows. Production sales MUST remain disabled (`AVENLEAF_SALES_ENABLED=false`) until payment integration and security audit are complete.
 4. **Secret Hygiene**: Never hardcode or commit credentials, API tokens, or `.env` files. Run `gitleaks` before committing. Never expose `SUPABASE_SECRET_KEY` / `service_role` in browser code (`NEXT_PUBLIC_*`).

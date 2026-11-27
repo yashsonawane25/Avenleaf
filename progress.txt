@@ -12,3 +12,8 @@
 - Added project-scoped Supabase MCP server (`project_ref=qvyjgockwrcaizjxzfar`) to active Antigravity global config `C:\Users\yashs\.gemini\config\mcp_config.json`.
 - Verified `supabase` (`v0.1.2`) and `supabase-postgres-best-practices` (`v1.1.1`) skills from `supabase/agent-skills` are already installed via the official `supabase` plugin.
 - Pending owner action: restart/refresh Antigravity and authenticate `supabase` (OAuth 2.0 PKCE + DCR) and `github`.
+
+[2026-11-27] Verified live Supabase & GitHub MCP connections:
+- Supabase plugin (`supabase_mcp`) signed in via OAuth and verified live against `avenleaf.store` (`qvyjgockwrcaizjxzfar`, `ACTIVE_HEALTHY`, Postgres `17.12.0.002`, `ap-southeast-1`, 0 public tables, 0 migrations, 0 security advisor lints).
+- GitHub MCP (`github-mcp-server` 2.3.0) connected via OAuth as `yashsonawane25` and verified live; discovered existing empty public repository `yashsonawane25/Avenleaf` (`private: false`).
+- Held website/auth code generation until owner confirms making `yashsonawane25/Avenleaf` private + provides AVENLEAF master website requirements.
