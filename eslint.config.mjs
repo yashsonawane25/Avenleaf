@@ -17,6 +17,7 @@ export default defineConfig(
     'reports/**',
     '.lighthouseci/**',
     'public/pdf.worker.min.mjs',
+    'public/sw.js',
     'src/types/database.ts',
   ]),
   js.configs.recommended,

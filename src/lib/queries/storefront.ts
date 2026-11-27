@@ -346,6 +346,23 @@ export const getMerchantPolicy = cache(async (slug: string): Promise<MerchantPol
   return data;
 });
 
+export async function getBookPageMetadata(slug: string, previewMode = false) {
+  const book = await getBookDetailBySlug(slug);
+  if (!book) {
+    return { title: previewMode ? 'Sample Not Found' : 'Edition Not Found' };
+  }
+  return previewMode
+    ? {
+        title: `Sample Preview: ${book.title}`,
+        description: `Read an excerpt from ${book.title} by ${book.author?.name ?? 'AVENLEAF Press'}.`,
+      }
+    : {
+        title: book.seoTitle ?? book.title,
+        description: book.seoDescription ?? book.shortDescription,
+        keywords: book.seoKeywords,
+      };
+}
+
 export const getCommerceModeSetting = cache(async (): Promise<CommerceMode> => {
   const supabase = await createClient();
   const { data } = await supabase
