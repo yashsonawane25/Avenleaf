@@ -1,22 +1,9 @@
-# AVENLEAF — Design System Specification
+# AVENLEAF — Design System Index
 
-> **Status**: Pre-implementation tokens & standards. Brand palette, typography, and component customization tokens will be finalized once the AVENLEAF brand & website master requirements are supplied.
+The complete creative direction, CSS tokens, typography scale, interactive 3D book-orbit physics specifications, component standards, accessibility rules (WCAG 2.2 AA), and page-by-page responsive layouts are maintained in [DESIGN.md](./DESIGN.md).
 
-## 1. Component & Styling Foundation
+## Quick Token Summary
 
-- **Component Registry**: Official **shadcn/ui** accessed via `shadcn` MCP (`search_items_in_registries`, `view_items_in_registries`, `get_item_examples_from_registries`, `get_audit_checklist`).
-- **Styling Approach**: Semantic CSS custom properties + Tailwind utility tokens (installed with app scaffold).
-- **Accessibility Baseline**: WCAG 2.1 AA contrast (`>=4.5:1` body text, `>=3:1` large text/UI icons), visible `:focus-visible` rings, semantic landmarks, `>=44x44px` touch targets.
-
-## 2. Responsive Breakpoints
-
-- **Mobile**: `320px – 639px` (design verified at `375x812`)
-- **Tablet**: `640px – 1023px` (verified at `768x1024`)
-- **Desktop**: `1024px+` (verified at `1280x800` and `1440x900`)
-- Zero horizontal overflow across all breakpoints.
-
-## 3. Motion & Interaction Guidelines
-
-- Animate GPU-composited properties (`transform`, `opacity`) only.
-- Honor `@media (prefers-reduced-motion: reduce)` across all transitions and animations.
-- Every async UI state must explicitly design loading, empty, success, and recoverable error states.
+- **Colors**: Warm Paper `#F4F1EA` · Elevated `#FBFAF6` · Ink `#141414` · Muted Stone `#86827A` (readable caption `#635F58`) · Forest Green `#0B3D25` · Soft Sage `#DDE8D5` · White `#FFFFFF` · Match Highlight `#FFE066`
+- **Fonts**: `Inter Tight` (Display/Wordmark/Book Titles) · `Inter` (Body/UI/Nav) · `JetBrains Mono` (Metadata/ISBN/Prices/Shortcuts)
+- **Motion**: Pure CSS 3D + centralized `rAF` spring engine on Homepage (`/`); `motion/react` for purposeful storefront transitions; minimal fast UI in Auth, Checkout, Reader, and Admin Studio; full `prefers-reduced-motion` + pause support.
